@@ -1,10 +1,10 @@
-const CHAIN_IDS = require("../constants/chainIds.json")
+const { getChainId } = require("../utils/configLoader")
 
 module.exports = async function (taskArgs, hre) {
 	const signers = await ethers.getSigners()
 	const owner = signers[0]
 	const originalNetwork = taskArgs.originalNetwork
-	const originalTokenChainId = CHAIN_IDS[originalNetwork]
+	const originalTokenChainId = await getChainId(originalNetwork)
 
 	const amount = ethers.utils.parseEther(taskArgs.amount)
 	const token = await ethers.getContract("WETH")
