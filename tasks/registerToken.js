@@ -1,9 +1,9 @@
 const { getWalletContract } = require("../utils/crossChainHelper")
-const CHAIN_IDS = require("../constants/chainIds.json")
+const { getChainId } = require("../utils/configLoader")
 
 module.exports = async function (taskArgs, hre) {
 	const originalNetwork = taskArgs.originalNetwork
-	const originalTokenChainId = CHAIN_IDS[originalNetwork]
+	const originalTokenChainId = await getChainId(originalNetwork)
 	const originalTokenBridge = await getWalletContract(hre, originalNetwork, "OriginalTokenBridge")	
 
 	const wrappedNetwork = taskArgs.wrappedNetwork

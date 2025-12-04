@@ -1,5 +1,5 @@
 const FileSystem = require("fs");
-const BLOCK_EXPLORER_API_URL = require("../constants/blockExplorerApi.json")
+const { getBlockExplorer } = require("../utils/configLoader")
 
 const licenseTypes = {
 	"None": 1,
@@ -145,11 +145,14 @@ module.exports = async function (taskArgs, hre) {
 
 	// format the put request
 	const putObj = formatPutObj(baseContract, contractBuildInfo, contractDeployment, taskArgs, hre)
-	// console.log(`=++++++++=`)
-	// console.log(putObj.sourceCode)
-	// console.log(`=++++++++=`)
 
-	const response = await fetch(`${BLOCK_EXPLORER_API_URL[hre.network.name]}`, {
+	// Get block explorer URL from config
+	const blockExplorerUrl = await getBlockExplorer(hre.network.name)
+	if (!blockExplorerUrl) {
+		throw new Error(`No block explorer URL found for network: ${hre.network.name}`)
+	}
+
+	const response = await fetch(blockExplorerUrl, {
 		method: 'POST',
 		headers: {
 			'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'

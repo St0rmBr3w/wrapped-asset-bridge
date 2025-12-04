@@ -1,6 +1,6 @@
 {
   "name": "@layerzerolabs/wrapped-asset-bridge",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "files": [
     "artifacts/",
@@ -13,7 +13,10 @@
     "test": "hardhat test",
     "coverage": "hardhat coverage",
     "prettier": "prettier --write test/*.js && prettier --write contracts/*.sol && prettier --write contracts/**/*.sol",
-    "lint": "yarn prettier && solhint 'contracts/*.sol' && solhint 'contracts/**/*.sol'"
+    "lint": "yarn prettier && solhint 'contracts/*.sol' && solhint 'contracts/**/*.sol'",
+    "generate-configs": "node scripts/generateConfigs.js",
+    "list-chains": "node scripts/listChains.js",
+    "clear-cache": "node -e \"require('./utils/fetchMetadata').clearCache()\""
   },
   "dependencies": {
     "@layerzerolabs/solidity-examples": "0.0.6",
@@ -42,5 +45,6 @@
     "solhint": "^3.3.6",
     "solidity-coverage": "^0.8.2",
     "typescript": "^3.7.0"
-  }
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
